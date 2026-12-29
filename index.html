@@ -107,16 +107,65 @@ footer{text-align:center;padding:25px;color:#777}
 <footer>
  BASIRA © 2026 | Cybersecurity Project
 </footer>
-
-<script>
-function analyze(){
- const msg=document.getElementById("message").value.trim();
- const result=document.getElementById("result");
+ function analyze(){
+ const msg = document.getElementById("message").value.trim();
+ const result = document.getElementById("result");
 
  if(!msg){
- result.textContent="يرجى إدخال رسالة أولاً.";
- return;
+   result.textContent = "يرجى إدخال رسالة أولاً.";
+   return;
  }
+
+ const rules = [
+  {
+   pattern: /كلمة المرور|رمز التحقق|رمز الدخول|otp/i,
+   reason: "طلب بيانات أو رموز سرية"
+  },
+  {
+   pattern: /حسابك.*موقوف|حسابك.*معلق|تم إيقاف حسابك/i,
+   reason: "التهديد بإيقاف الحساب"
+  },
+  {
+   pattern: /اضغط.*الرابط|انقر هنا|رابط التحديث/i,
+   reason: "التوجيه إلى رابط مشبوه"
+  },
+  {
+   pattern: /بشكل عاجل|فورا|خلال دقائق|آخر فرصة/i,
+   reason: "استخدام الاستعجال والضغط"
+  },
+  {
+   pattern: /جائزة|فزت|مبروك ربحت|اربح الآن/i,
+   reason: "وعد بجائزة أو مكسب"
+  },
+  {
+   pattern: /بياناتك البنكية|تحويل المال|أرسل المبلغ/i,
+   reason: "طلب بيانات مالية أو تحويل أموال"
+  }
+ ];
+
+ const reasons = rules
+  .filter(rule => rule.pattern.test(msg))
+  .map(rule => rule.reason);
+
+ let level = "منخفض";
+
+ if(reasons.length >= 3){
+  level = "مرتفع";
+ } else if(reasons.length >= 1){
+  level = "متوسط";
+ }
+
+ result.textContent =
+  "نتيجة التحليل: " + level +
+  "\n\nالمؤشرات المكتشفة:\n" +
+  (reasons.length
+   ? reasons.map((r,i) => (i+1) + ". " + r).join("\n")
+   : "لم تظهر مؤشرات واضحة وفق قواعد الفحص الحالية.") +
+  "\n\nتنبيه: هذا فحص أولي تجريبي ولا يثبت أن الرسالة آمنة.";
+}
+
+<script>
+
 
  const patterns=[
  /كلمة المرور/,
