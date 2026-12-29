@@ -1,1 +1,159 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASIRA | بصيرة</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f1ff;
+ color:#24164f;
+}
+header{
+ background:white;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 2px 12px #ddd;
+}
+.logo{font-size:27px;font-weight:bold;color:#542bb0}
+.hero{
+ text-align:center;
+ padding:65px 18px;
+ background:linear-gradient(135deg,#e8ddff,#c7b3ff);
+}
+h1{font-size:48px;margin:10px}
+.hero p{font-size:20px;line-height:1.8}
+button{
+ background:#5932b5;
+ color:white;
+ border:0;
+ border-radius:12px;
+ padding:14px 25px;
+ font-size:17px;
+ cursor:pointer;
+}
+section{padding:30px 18px;max-width:850px;margin:auto}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ margin:18px 0;
+ box-shadow:0 5px 20px #ddd;
+}
+textarea{
+ width:100%;
+ min-height:150px;
+ border:2px solid #d4c5f5;
+ border-radius:12px;
+ padding:15px;
+ font-size:17px;
+ resize:vertical;
+}
+#result{line-height:2;font-size:17px}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🛡 BASIRA</div>
+ <span>نظام الحماية الذكي</span>
+</header>
+
+<div class="hero">
+ <h1>BASIRA</h1>
+ <p>
+ نظام ذكي لكشف هجمات الهندسة الاجتماعية
+ والخداع الرقمي في المحادثات العربية
+ </p>
+ <p>Detect • Analyze • Protect</p>
+ <button onclick="document.getElementById('analyzer').scrollIntoView()">
+ ابدأ التحليل
+ </button>
+</div>
+
+<section>
+ <div class="card">
+  <h2>🛡 مرحباً بك في بصيرة</h2>
+  <p>منصة تهدف إلى مساعدتك على اكتشاف
+  الرسائل المشبوهة ومحاولات الاحتيال الرقمي.</p>
+ </div>
+
+ <div class="card" id="analyzer">
+  <h2>🔍 تحليل المحادثات</h2>
+  <p>أدخل نص الرسالة التي تريد فحصها:</p>
+  <textarea id="message"
+  placeholder="الصق نص الرسالة هنا..."></textarea>
+  <br><br>
+  <button onclick="analyze()">تحليل الرسالة</button>
+  <div id="result"></div>
+ </div>
+
+ <div class="card">
+  <h2>⚙ كيف تعمل بصيرة؟</h2>
+  <p>1. استقبال نص الرسالة.</p>
+  <p>2. تحليل مؤشرات الخداع.</p>
+  <p>3. عرض مستوى الخطورة.</p>
+  <p>4. تقديم تنبيه توعوي للمستخدم.</p>
+ </div>
+</section>
+
+<footer>
+ BASIRA © 2026 | Cybersecurity Project
+</footer>
+
+<script>
+function analyze(){
+ const msg=document.getElementById("message").value.trim();
+ const result=document.getElementById("result");
+
+ if(!msg){
+ result.textContent="يرجى إدخال رسالة أولاً.";
+ return;
+ }
+
+ const patterns=[
+ /كلمة المرور/,
+ /رمز التحقق/,
+ /حسابك.*موقوف/,
+ /ارسل.*الرمز/,
+ /اضغط.*الرابط/,
+ /جائزة/,
+ /فزت/,
+ /بشكل عاجل/,
+ /بياناتك البنكية/,
+ /تحويل.*المال/
+ ];
+
+ let score=0;
+ patterns.forEach(p=>{
+ if(p.test(msg)) score++;
+ });
+
+ let level="منخفض";
+ let advice="لم تظهر مؤشرات واضحة ضمن قواعد الفحص الأولية.";
+
+ if(score>=3){
+ level="مرتفع";
+ advice="توجد عدة مؤشرات تستدعي الحذر. لا تشارك بياناتك أو رموز التحقق.";
+ }else if(score>=1){
+ level="متوسط";
+ advice="توجد مؤشرات مشبوهة. تحقق من هوية المرسل ومصدر الرسالة.";
+ }
+
+ result.innerHTML=
+ "<hr><h3>نتيجة التحليل</h3>"+
+ "<p>مستوى الخطورة: <b>"+level+"</b></p>"+
+ "<p>"+advice+"</p>"+
+ "<small>هذا فحص أولي تجريبي وليس حكماً نهائياً.</small>";
+}
+</script>
+</body>
+</html>
+
