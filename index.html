@@ -157,7 +157,7 @@ footer{text-align:center;padding:25px;color:#777}
  } else if(reasons.length >= 1){
   level = "متوسط";
  }
-
+result.style.background=reasons.length>=3?"#ffe5e5":reasons.length>=1?"#fff4cc":"#e6f7e6";result.style.padding="12px";result.style.borderRadius="12px";
  result.textContent =
   "نتيجة التحليل: " + level +
   "\n\nالمؤشرات المكتشفة:\n" +
