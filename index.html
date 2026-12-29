@@ -196,9 +196,10 @@ footer{text-align:center;padding:25px;color:#777}
  advice="توجد عدة مؤشرات تستدعي الحذر. لا تشارك بياناتك أو رموز التحقق.";
  }else if(score>=1){
  level="متوسط";
- advice="توجد مؤشرات مشبوهة. تحقق من هوية المرسل ومصدر الرسالة.";
+ advice="توجد مؤشرات مشبوهة. تحقق من هوية المرسل ومصدر الرسالة."
  }
-
+ result.style.padding="16px";
+ result.style.background=score>=3?"#fee2e2":score>=1?"#fef3c7":"#dcfce7"; 
  result.innerHTML=
  "<hr><h3>نتيجة التحليل</h3>"+
  "<p>مستوى الخطورة: <b>"+level+"</b></p>"+
